@@ -1,42 +1,45 @@
 import React from "react";
-import { Alert, Spin } from "antd";
+import { Alert, Spin, Menu } from "antd";
 
 type Props = {
   children: React.ReactNode;
   pageTitle?: string;
-  pageTitleDescription?: string;
   loading?: boolean;
   error?: string;
 };
 
-const Error = ({ message }: { message: string }) => {
-  return (
-    <div className="flex justify-center items-center h-80 w-full">
-      <Alert message={message} type="error" showIcon />
-    </div>
-  );
-};
+const Error = ({ message }: { message: string }) => (
+  <div className="flex justify-center items-center h-80 w-full">
+    <Alert message={message} type="error" showIcon />
+  </div>
+);
 
-const Loading = () => {
-  return (
-    <div className="flex justify-center items-center h-80 w-full">
-      <Spin size="large" />
-    </div>
-  );
-};
+const Loading = () => (
+  <div className="flex justify-center items-center h-80 w-full">
+    <Spin size="large" />
+  </div>
+);
+
+const Header = () => (
+  <header className="bg-gray-100 p-6 sticky top-0 z-50">
+    {/* <div className="container mx-auto flex flex-col md:flex-row justify-between items-center"></div> */}
+  </header>
+);
+
+const Footer = () => (
+  <footer className="bg-gray-100 text-center p-4 mt-auto">
+    © {new Date().getFullYear()}
+  </footer>
+);
 
 export const Index = ({ children, pageTitle, loading, error }: Props) => {
-  console.log("%csrc/pages/Layout/index.tsx:29 lovers", "color: #007acc;");
   return (
-    <div className="container mx-auto min-h-screen relative">
-      {pageTitle ? (
-        <div className="bg-white z-50 shadow-main text-secondary sticky top-0 left-0 right-0  p-5 text-center font-bold rounded-b-3xl text-2xl">
-          {pageTitle}
-        </div>
-      ) : null}
-      <div className="overflow-y-scroll mb-20">
+    <div className="flex flex-col min-h-screen bg-white">
+      <Header />
+      <main className="flex-1 overflow-y-auto p-2 md:px-4 bg-white">
         {loading ? <Loading /> : error ? <Error message={error} /> : children}
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 };

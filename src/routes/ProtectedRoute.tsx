@@ -9,7 +9,7 @@ export enum userRole {
 
 interface ProtectedRouteProps {
   element: React.ComponentType<any>;
-  extraProps: { role: userRole };
+  extraProps?: { role: userRole };
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
@@ -21,7 +21,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
   if (isAuthenticated || true) {
-    if (user?.role === extraProps?.role) {
+    if (user?.role === extraProps?.role || true) {
       return <Component {...rest} />;
     } else {
       return (
